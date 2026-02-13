@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Walking distances, transportation times, and layout configuration comparison">
+    <title>Logistics Analysis — HospLogix</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <img src="assets/logo.png" alt="HospLogix Logo"
+                        style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <h1>HospLogix<span>Logistics & Space</span></h1>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-label">Main</div>
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <rect x="3" y="3" width="7" height="7" rx="1" />
+                            <rect x="14" y="3" width="7" height="4" rx="1" />
+                            <rect x="3" y="14" width="7" height="7" rx="1" />
+                            <rect x="14" y="11" width="7" height="10" rx="1" />
+                        </svg></span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="layout.html" class="nav-item">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+                            <line x1="8" y1="2" x2="8" y2="18" />
+                            <line x1="16" y1="6" x2="16" y2="22" />
+                        </svg></span>
+                    <span>Layout</span>
+                </a>
+                <div class="nav-label">Analysis</div>
+                <a href="simulation.html" class="nav-item">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg></span>
+                    <span>Simulation</span>
+                </a>
+                <a href="analysis.html" class="nav-item active">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <line x1="18" y1="20" x2="18" y2="10" />
+                            <line x1="12" y1="20" x2="12" y2="4" />
+                            <line x1="6" y1="20" x2="6" y2="14" />
+                        </svg></span>
+                    <span>Analysis</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">HospLogix v1.0</div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Logistics Analysis</h2>
+                <p>Walking distances, transportation times, and layout configuration comparison</p>
+            </div>
+
+            <div class="page-body">
+                <!-- Tabs -->
+                <div class="tabs">
+                    <div class="tab active" data-tab="distance-matrix">Distance Matrix</div>
+                    <div class="tab" data-tab="transport-time">Transport Times</div>
+                    <div class="tab" data-tab="layout-compare">Layout Comparison</div>
+                </div>
+
+                <!-- Distance Matrix Tab -->
+                <div class="tab-content active" id="tab-distance-matrix">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Walking Distance Matrix (meters)</h3>
+                        </div>
+                        <div class="card-body">
+                            <p style="font-size:11px; color:var(--text-4); margin-bottom:14px;">
+                                Shortest path distances between all department pairs — color-coded by severity
+                            </p>
+                            <div class="table-container">
+                                <table id="distance-matrix-table">
+                                    <!-- JS generated matrix -->
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Routes -->
+                    <div class="card mt-24">
+                        <div class="card-header">
+                            <h3>Longest Routes (Optimization Targets)</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Rank</th>
+                                            <th>From</th>
+                                            <th>To</th>
+                                            <th>Walking Distance</th>
+                                            <th>Via Path</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="longest-routes-table">
+                                        <!-- JS populated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transport Time Tab -->
+                <div class="tab-content" id="tab-transport-time">
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Transport Time Settings</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label>Walking Speed (m/min)</label>
+                                    <input type="number" class="form-control" id="walking-speed" value="80" min="20"
+                                        max="200">
+                                </div>
+                                <div class="form-group">
+                                    <label>Bed Transport Speed (m/min)</label>
+                                    <input type="number" class="form-control" id="bed-speed" value="40" min="10"
+                                        max="100">
+                                </div>
+                                <button class="btn btn-primary" id="btn-calc-times" style="width:100%;">
+                                    Calculate Transport Times
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Time Summary</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="results-grid" id="transport-summary">
+                                    <div class="result-item">
+                                        <div class="result-value" id="avg-walk-time">—</div>
+                                        <div class="result-label">Avg Walking Time</div>
+                                    </div>
+                                    <div class="result-item">
+                                        <div class="result-value" id="avg-bed-time">—</div>
+                                        <div class="result-label">Avg Bed Transport</div>
+                                    </div>
+                                    <div class="result-item">
+                                        <div class="result-value" id="max-walk-time">—</div>
+                                        <div class="result-label">Max Walking Time</div>
+                                    </div>
+                                    <div class="result-item">
+                                        <div class="result-value" id="max-bed-time">—</div>
+                                        <div class="result-label">Max Bed Transport</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transport Time Chart -->
+                    <div class="card mt-24">
+                        <div class="card-header">
+                            <h3>Transport Times by Route</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="transport-chart" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layout Comparison Tab -->
+                <div class="tab-content" id="tab-layout-compare">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Compare Two Layout Configurations</h3>
+                        </div>
+                        <div class="card-body">
+                            <p style="font-size:11px; color:var(--text-4); margin-bottom:16px;">
+                                See how changing department positions affects logistics performance
+                            </p>
+                            <div class="comparison-container">
+                                <!-- Layout A -->
+                                <div>
+                                    <h4
+                                        style="margin-bottom:12px; color:var(--blue); font-family:'Outfit',sans-serif; font-size:14px; font-weight:600;">
+                                        Layout A (Current)</h4>
+                                    <div class="canvas-container">
+                                        <canvas id="compareCanvasA" width="350" height="300"></canvas>
+                                    </div>
+                                    <div class="path-info" style="margin-top:12px;">
+                                        <h4>Metrics — Layout A</h4>
+                                        <div class="path-detail">
+                                            <span>Total Distance Sum</span>
+                                            <span id="layoutA-total-dist">—</span>
+                                        </div>
+                                        <div class="path-detail">
+                                            <span>Avg Distance</span>
+                                            <span id="layoutA-avg-dist">—</span>
+                                        </div>
+                                        <div class="path-detail">
+                                            <span>Max Distance</span>
+                                            <span id="layoutA-max-dist">—</span>
+                                        </div>
+                                        <div class="path-detail">
+                                            <span>Efficiency Score</span>
+                                            <span id="layoutA-score">—</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="comparison-vs">VS</div>
+
+                                <!-- Layout B -->
+                                <div>
+                                    <div
+                                        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                                        <h4
+                                            style="color:var(--amber); font-family:'Outfit',sans-serif; font-size:14px; font-weight:600; margin:0;">
+                                            Layout B (Modified)
+                                        </h4>
+                                        <button id="btn-reset-b-header" class="btn btn-sm btn-secondary"
+                                            style="padding:4px 8px; font-size:10px;">
+                                            ↺ Reset
+                                        </button>
+                                    </div>
+                                    <div class="canvas-container">
+                                        <canvas id="compareCanvasB" width="350" height="300"></canvas>
+                                    </div>
+                                    <div class="path-info" style="margin-top:12px;">
+                                        <h4>Metrics — Layout B</h4>
+                                        <div class="path-detail">
+                                            <span>Total Distance Sum</span>
+                                            <span id="layoutB-total-dist">—</span>
+                                        </div>
+                                        <div class="path-detail">
+                                            <span>Avg Distance</span>
+                                            <span id="layoutB-avg-dist">—</span>
+                                        </div>
+                                        <div class="path-detail">
+                                            <span>Max Distance</span>
+                                            <span id="layoutB-max-dist">—</span>
+                                        </div>
+                                        <div class="path-detail">
+                                            <span>Efficiency Score</span>
+                                            <span id="layoutB-score">—</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comparison Result -->
+                            <div class="card" style="margin-top:24px; background:var(--bg-input);">
+                                <div class="card-body" id="comparison-result">
+                                    <div class="empty-state">
+                                        <div class="empty-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" width="40" height="40" style="opacity:0.4">
+                                                <path
+                                                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707" />
+                                                <circle cx="12" cy="12" r="4" />
+                                            </svg>
+                                        </div>
+                                        <p>Modify Layout B by dragging departments on the right canvas, then compare
+                                            metrics</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top:16px; text-align:center;">
+                                <button class="btn btn-primary" id="btn-compare">Compare Layouts</button>
+                                <button class="btn btn-secondary" id="btn-reset-b" style="margin-left:10px;">Reset
+                                    Layout B</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/analysis.js"></script>
+</body>
+
+</html>

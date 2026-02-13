@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Hospital logistics operations dashboard — layout efficiency and simulation metrics">
+    <title>Dashboard — HospLogix</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <img src="assets/logo.png" alt="HospLogix Logo"
+                        style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <h1>HospLogix<span>Logistics & Space</span></h1>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-label">Main</div>
+                <a href="index.html" class="nav-item active">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <rect x="3" y="3" width="7" height="7" rx="1" />
+                            <rect x="14" y="3" width="7" height="4" rx="1" />
+                            <rect x="3" y="14" width="7" height="7" rx="1" />
+                            <rect x="14" y="11" width="7" height="10" rx="1" />
+                        </svg></span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="layout.html" class="nav-item">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+                            <line x1="8" y1="2" x2="8" y2="18" />
+                            <line x1="16" y1="6" x2="16" y2="22" />
+                        </svg></span>
+                    <span>Layout</span>
+                </a>
+                <div class="nav-label">Analysis</div>
+                <a href="simulation.html" class="nav-item">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg></span>
+                    <span>Simulation</span>
+                </a>
+                <a href="analysis.html" class="nav-item">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <line x1="18" y1="20" x2="18" y2="10" />
+                            <line x1="12" y1="20" x2="12" y2="4" />
+                            <line x1="6" y1="20" x2="6" y2="14" />
+                        </svg></span>
+                    <span>Analysis</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                HospLogix v1.0
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Dashboard</h2>
+                <p>Hospital logistics overview — layout efficiency and simulation metrics</p>
+            </div>
+
+            <div class="page-body">
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card accent-green">
+                        <div class="kpi-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M3 21h18M5 21V7l8-4 8 4v14M9 21v-6h6v6" />
+                            </svg>
+                        </div>
+                        <div class="kpi-value" id="kpi-departments">7</div>
+                        <div class="kpi-label">Total Departments</div>
+                    </div>
+                    <div class="kpi-card accent-blue">
+                        <div class="kpi-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M2 12h5l3-9 4 18 3-9h5" />
+                            </svg>
+                        </div>
+                        <div class="kpi-value" id="kpi-avg-distance">32.5m</div>
+                        <div class="kpi-label">Avg. Distance Between Depts</div>
+                    </div>
+                    <div class="kpi-card accent-purple">
+                        <div class="kpi-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                        </div>
+                        <div class="kpi-value" id="kpi-avg-transport">4.2 min</div>
+                        <div class="kpi-label">Avg. Transport Time</div>
+                    </div>
+                    <div class="kpi-card accent-orange">
+                        <div class="kpi-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                        </div>
+                        <div class="kpi-value" id="kpi-efficiency">78%</div>
+                        <div class="kpi-label">Layout Efficiency Score</div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Department Distances</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="distanceChart" height="280"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Department Capacity</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="capacityChart" height="280"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Department Table -->
+                <div class="card mt-24">
+                    <div class="card-header">
+                        <h3>Departments Overview</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Department</th>
+                                        <th>Type</th>
+                                        <th>Floor</th>
+                                        <th>Capacity</th>
+                                        <th>Connections</th>
+                                        <th>Avg Distance</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dept-table-body">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Simulation -->
+                <div class="card mt-24">
+                    <div class="card-header">
+                        <h3>Last Simulation Results</h3>
+                        <a href="simulation.html" class="btn btn-sm btn-secondary">Run New</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="results-grid" id="last-sim-results">
+                            <div class="result-item">
+                                <div class="result-value" id="sim-wait">—</div>
+                                <div class="result-label">Avg Wait Time</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-value" id="sim-service">—</div>
+                                <div class="result-label">Avg Service Time</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-value" id="sim-util">—</div>
+                                <div class="result-label">Utilization</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-value" id="sim-patients">—</div>
+                                <div class="result-label">Patients Served</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

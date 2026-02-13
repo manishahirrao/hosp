@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discrete event simulation — patient flow and bed transport models">
+    <title>Simulation — HospLogix</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <img src="assets/logo.png" alt="HospLogix Logo"
+                        style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <h1>HospLogix<span>Logistics & Space</span></h1>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-label">Main</div>
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <rect x="3" y="3" width="7" height="7" rx="1" />
+                            <rect x="14" y="3" width="7" height="4" rx="1" />
+                            <rect x="3" y="14" width="7" height="7" rx="1" />
+                            <rect x="14" y="11" width="7" height="10" rx="1" />
+                        </svg></span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="layout.html" class="nav-item">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+                            <line x1="8" y1="2" x2="8" y2="18" />
+                            <line x1="16" y1="6" x2="16" y2="22" />
+                        </svg></span>
+                    <span>Layout</span>
+                </a>
+                <div class="nav-label">Analysis</div>
+                <a href="simulation.html" class="nav-item active">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg></span>
+                    <span>Simulation</span>
+                </a>
+                <a href="analysis.html" class="nav-item">
+                    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8">
+                            <line x1="18" y1="20" x2="18" y2="10" />
+                            <line x1="12" y1="20" x2="12" y2="4" />
+                            <line x1="6" y1="20" x2="6" y2="14" />
+                        </svg></span>
+                    <span>Analysis</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">HospLogix v1.0</div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Discrete Event Simulation</h2>
+                <p>Two DES models — Patient Flow &amp; Bed Transport — to evaluate healthcare logistics</p>
+            </div>
+
+            <div class="page-body">
+                <!-- Tabs for two models -->
+                <div class="tabs">
+                    <div class="tab active" data-tab="patient-flow">Patient Flow</div>
+                    <div class="tab" data-tab="bed-transport">Bed Transport</div>
+                    <div class="tab" data-tab="sim-history">History</div>
+                </div>
+
+                <!-- MODEL 1: Patient Flow Simulation -->
+                <div class="tab-content active" id="tab-patient-flow">
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Simulation Parameters</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="sim1-form">
+                                    <div class="form-group">
+                                        <label>Patient Arrival Rate (patients/hour)</label>
+                                        <input type="number" class="form-control" id="sim1-arrival" value="10" min="1"
+                                            max="100" step="0.5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Service Rate (patients/hour)</label>
+                                        <input type="number" class="form-control" id="sim1-service" value="8" min="1"
+                                            max="100" step="0.5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Total Bed Capacity</label>
+                                        <input type="number" class="form-control" id="sim1-capacity" value="50" min="5"
+                                            max="500">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Simulation Duration (hours)</label>
+                                        <input type="number" class="form-control" id="sim1-duration" value="24" min="1"
+                                            max="720">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary" style="width:100%;">
+                                        Run Patient Flow Simulation
+                                    </button>
+                                </form>
+                                <p style="margin-top:12px; font-size:11px; color:var(--text-4);">
+                                    Simulates patients arriving at the hospital following a Poisson process.
+                                    Service times follow exponential distribution.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Results — Patient Flow</h3>
+                            </div>
+                            <div class="card-body" id="sim1-results">
+                                <div class="empty-state">
+                                    <div class="empty-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                            width="40" height="40" style="opacity:0.4">
+                                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                        </svg>
+                                    </div>
+                                    <p>Configure parameters and run the simulation to see results</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart -->
+                    <div class="card mt-24" id="sim1-chart-card" hidden>
+                        <div class="card-header">
+                            <h3>Department Load Distribution</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="sim1-chart" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODEL 2: Bed Transport Simulation -->
+                <div class="tab-content" id="tab-bed-transport">
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Transport Parameters</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="sim2-form">
+                                    <div class="form-group">
+                                        <label>Transport Requests per Hour</label>
+                                        <input type="number" class="form-control" id="sim2-requests" value="5" min="1"
+                                            max="50" step="0.5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Transport Speed (meters/minute)</label>
+                                        <input type="number" class="form-control" id="sim2-speed" value="40" min="10"
+                                            max="200">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Number of Transport Staff</label>
+                                        <input type="number" class="form-control" id="sim2-staff" value="3" min="1"
+                                            max="20">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Simulation Duration (hours)</label>
+                                        <input type="number" class="form-control" id="sim2-duration" value="24" min="1"
+                                            max="720">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary" style="width:100%;">
+                                        Run Bed Transport Simulation
+                                    </button>
+                                </form>
+                                <p style="margin-top:12px; font-size:11px; color:var(--text-4);">
+                                    Simulates bed/patient transport between departments.
+                                    Uses hospital layout distances to calculate actual transport times.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Results — Bed Transport</h3>
+                            </div>
+                            <div class="card-body" id="sim2-results">
+                                <div class="empty-state">
+                                    <div class="empty-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                            width="40" height="40" style="opacity:0.4">
+                                            <rect x="2" y="7" width="20" height="14" rx="2" />
+                                            <path d="M16 7V5a4 4 0 00-8 0v2" />
+                                        </svg>
+                                    </div>
+                                    <p>Configure parameters and run the simulation to see results</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart -->
+                    <div class="card mt-24" id="sim2-chart-card" hidden>
+                        <div class="card-header">
+                            <h3>Transport Time by Route</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="sim2-chart" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation History -->
+                <div class="tab-content" id="tab-sim-history">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Past Simulation Runs</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Model</th>
+                                            <th>Parameters</th>
+                                            <th>Avg Wait</th>
+                                            <th>Utilization</th>
+                                            <th>Patients/Transports</th>
+                                            <th>Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="sim-history-table">
+                                        <!-- JS populated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/simulation.js"></script>
+</body>
+
+</html>
